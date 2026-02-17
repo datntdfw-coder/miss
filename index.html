@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Một Lá Thư</title>
+    <meta name="description" content="Lá thư vintage gửi đến người thương">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sriracha&family=Kalam:wght@300;400;700&family=Charm:wght@400;700&family=Patrick+Hand&family=Dancing+Script:wght@400;700&family=Special+Elite&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Ambient dust -->
+    <div class="dust-container" id="dustContainer"></div>
+
+    <!-- ====================== ENVELOPE ====================== -->
+    <div class="envelope-scene" id="envelopeScene">
+        <div class="envelope" id="envelope">
+            <!-- Airmail border (all 4 sides) -->
+            <div class="airmail-border-frame"></div>
+
+            <!-- Paper texture — coarse -->
+            <svg class="paper-noise" width="100%" height="100%">
+                <filter id="kraft">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="5" stitchTiles="stitch" />
+                    <feColorMatrix type="saturate" values="0" />
+                </filter>
+                <rect width="100%" height="100%" filter="url(#kraft)" opacity="0.12" />
+            </svg>
+            <!-- Paper texture — fine grain -->
+            <svg class="paper-noise env-noise-fine" width="100%" height="100%">
+                <filter id="kraftFine">
+                    <feTurbulence type="turbulence" baseFrequency="1.5" numOctaves="2" stitchTiles="stitch" />
+                    <feColorMatrix type="saturate" values="0" />
+                </filter>
+                <rect width="100%" height="100%" filter="url(#kraftFine)" opacity="0.05" />
+            </svg>
+
+            <!-- ===== TOP-LEFT: AIR MAIL circular stamp ===== -->
+            <div class="airmail-stamp">
+                <div class="airmail-stamp__outer">
+                    <div class="airmail-stamp__inner">
+                        <span class="airmail-stamp__top">AIR MAIL</span>
+                        <span class="airmail-stamp__icon">✈</span>
+                        <span class="airmail-stamp__bottom">AIR MAIL</span>
+                    </div>
+                </div>
+            </div>
+            <!-- ===== Postmark + Wavy lines ===== -->
+            <div class="postmark-group">
+                <div class="postmark-circle">
+                    <span class="postmark-text-top">ARRIVAL</span>
+                    <span class="postmark-star">★</span>
+                    <span class="postmark-text-date">17.02.2026</span>
+                </div>
+                <div class="wavy-lines">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- ===== Address area ===== -->
+            <div class="address-block">
+                <div class="handwritten-address">
+                    <p class="addr-name">Gửi đến: <span class="highlight">Em bé Bụi sao</span></p>
+                    <p class="addr-loc">Sông Đốc, Trần Văn Thời, Cà Mau</p>
+                </div>
+                <div class="address-lines">
+                    <div class="addr-line"></div>
+                    <div class="addr-line"></div>
+                    <div class="addr-line"></div>
+                </div>
+            </div>
+
+            <!-- ===== AIR MAIL text (2nd, smaller) ===== -->
+            <div class="airmail-stamp-small">
+                <div class="airmail-stamp__outer small">
+                    <div class="airmail-stamp__inner">
+                        <span class="airmail-stamp__top">AIR MAIL</span>
+                        <span class="airmail-stamp__icon">✈</span>
+                        <span class="airmail-stamp__bottom">AIR MAIL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Click hint -->
+            <div class="click-hint" id="clickHint">
+                <span>Chạm để mở thư</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================== LETTER PAPER ====================== -->
+    <div class="letter-overlay" id="letterOverlay">
+        <div class="letter-paper" id="letterPaper">
+            <!-- Texture layers — coarse grain -->
+            <svg class="paper-noise letter-noise" width="100%" height="100%">
+                <filter id="letterKraft">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="5" stitchTiles="stitch" />
+                    <feColorMatrix type="saturate" values="0" />
+                </filter>
+                <rect width="100%" height="100%" filter="url(#letterKraft)" opacity="0.1" />
+            </svg>
+            <!-- Second finer noise layer -->
+            <svg class="paper-noise letter-noise-fine" width="100%" height="100%">
+                <filter id="letterFine">
+                    <feTurbulence type="turbulence" baseFrequency="1.2" numOctaves="2" stitchTiles="stitch" />
+                    <feColorMatrix type="saturate" values="0" />
+                </filter>
+                <rect width="100%" height="100%" filter="url(#letterFine)" opacity="0.04" />
+            </svg>
+            <div class="paper-vignette"></div>
+            <div class="paper-edge-burn"></div>
+            <div class="paper-ruled-lines"></div>
+            <div class="paper-margin-line"></div>
+
+            <!-- Letter Content -->
+            <div class="letter-content" id="letterContent">
+                <p class="l-date">Tràm Chim, ngày 18 tháng 02 năm 2026</p>
+
+                <p class="l-greeting">Em bé bé,</p>
+
+                <p class="l-para">
+                    Anh hơi khó ngủ nên anh muốn làm cho em gì đó. Anh nhớ em lắm.
+                    Ngày nào cũng nhớ nhung hết. Anh chỉ muốn cùng em dưới mái nhà nhỏ.
+                </p>
+
+                <p class="l-para">
+                    Hôm nay anh buồn vì làm em buồn lòng, anh sẽ nhớ những gì em nói.
+                    Tết này anh mất năng lượng lắm anh thấy hong vui xíu nào, những kí ức năm trước ùa về
+                    anh ám ảnh lắm, tới mức anh phải ôm vai vì những cơn đau năm trước.
+                </p>
+
+                <p class="l-para">
+                    Chỉ muốn mình yên ổn cùng nhau kiếm tiền, mua đồ trang trí nhà và chăm sóc nhau.
+                    Mùa xuân lại đến mình sẽ dắt nhau qua những con đường mà hai bên đầy hoa,
+                    băng qua những cơn mưa của mùa hạ, ngồi dưới những tán cây mùa thu và ôm nhau khi đông về.
+                </p>
+
+                <p class="l-para">
+                    Chỉ là một đêm trong nhiều đêm thương nhớ em. Nếu có thể chọn lại một lần nữa
+                    anh vẫn sẽ tìm em trong mọi kiếp sống, dưới mọi bầu trời.
+                </p>
+
+                <p class="l-closing">Yêu em nhiều,</p>
+                <p class="l-signature">Anh bé</p>
+            </div>
+
+            <button class="btn-close" id="btnClose">✕ Gấp thư lại</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
